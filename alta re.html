@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFácil - Alimentación Saludable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #45a049;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --card: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 16px;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        .screen {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Button Styles */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 65%;
+        }
+
+        /* Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--card);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Recipe Cards */
+        .recipe-card {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .recipe-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            flex-shrink: 0;
+        }
+
+        .recipe-info {
+            flex: 1;
+        }
+
+        .recipe-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Shopping List */
+        .shopping-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .item-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-quantity {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .duration-option, .budget-option, .time-option, .restriction-option, .store-option {
+            padding: 10px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .duration-option:hover, .budget-option:hover, .time-option:hover, 
+        .restriction-option:hover, .store-option:hover {
+            border-color: var(--primary);
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .duration-option.active, .budget-option.active, .time-option.active, 
+        .restriction-option.active, .store-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .restriction-option, .store-option {
+            flex: none;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Estilos para la pantalla de detalle de receta */
+        .recipe-badge {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .recipe-section {
+            margin-bottom: 25px;
+        }
+
+        .recipe-section h3 {
+            color: var(--text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .ingredient-checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .nutrition-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 8px;
+        }
+
+        .nutrition-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .favorited {
+            color: #ff4757 !important;
+        }
+
+                /* Estilos para la pantalla de notificaciones */
+        .notification-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .notification-section h4 {
+            color: var(--text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .notification-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .notification-time {
+            min-width: 120px;
+        }
+
+        .time-select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        /* Switch toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Estados deshabilitados */
+        .notification-disabled .notification-title,
+        .notification-disabled .notification-desc {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla 1: Dashboard -->
+    <div id="dashboard-screen" class="screen active">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-apple-alt"></i>
+                <span>NutriFácil</span>
+            </div>
+            <div class="user-avatar" onclick="showScreen('profile-screen')">U</div>
+        </div>
+
+        <div class="card">
+            <h3>¡Bienvenido de nuevo!</h3>
+            <p style="color: var(--text-light); margin: 8px 0 16px 0;">Tu progreso semanal</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                <span>65% completado</span>
+                <span>Objetivo: 5kg</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Recetas esta semana</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">$42K</div>
+                <div class="stat-label">Ahorro estimado</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0;">
+            <div class="card" onclick="showScreen('plan-screen')" style="text-align: center; cursor: pointer;">
+                <i class="fas fa-calendar-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 8px;"></i>
+                <div style="font-weight: 600;">Mi Plan</div>
+            </div>
+            <div class="card" onclick="showScreen('recipes-screen')" style="text-align: center; cursor: pointer;">
+                <i class="fas fa-utensils" style="font-size: 2rem; color: var(--secondary); margin-bottom: 8px;"></i>
+                <div style="font-weight: 600;">Recetas</div>
+            </div>
+            <div class="card" onclick="showScreen('shopping-screen')" style="text-align: center; cursor: pointer;">
+                <i class="fas fa-shopping-cart" style="font-size: 2rem; color: var(--accent); margin-bottom: 8px;"></i>
+                <div style="font-weight: 600;">Compras</div>
+            </div>
+            <div class="card" onclick="showScreen('progress-screen')" style="text-align: center; cursor: pointer;">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color: #9C27B0; margin-bottom: 8px;"></i>
+                <div style="font-weight: 600;">Progreso</div>
+            </div>
+            <div class="card" onclick="showNotificationsScreen()" style="cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-weight: 1500;">🔔 Notificaciones</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">Configura tus recordatorios</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 2: Plan Semanal -->
+    <div id="plan-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('dashboard-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Mi Plan Semanal</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3>Lunes</h3>
+                <span style="color: var(--primary); font-weight: 600;">Completado ✓</span>
+            </div>
+            <div style="display: grid; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                    <span>🍳 Desayuno</span>
+                    <span style="font-weight: 500;">Avena con frutas</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                    <span>🍽️ Almuerzo</span>
+                    <span style="font-weight: 500;">Pollo con vegetales</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                    <span>🌙 Cena</span>
+                    <span style="font-weight: 500;">Ensalada de atún</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3>Martes</h3>
+                <span style="color: var(--text-light);">En progreso</span>
+            </div>
+            <div style="display: grid; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                    <span>🍳 Desayuno</span>
+                    <span style="font-weight: 500;">Huevos revueltos</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                    <span>🍽️ Almuerzo</span>
+                    <span style="font-weight: 500;">Pescado con arroz</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                    <span>🌙 Cena</span>
+                    <span style="font-weight: 500;">Sopa de verduras</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="showScreen('generate-plan-screen')">
+            <i class="fas fa-sync-alt"></i> Generar Nuevo Plan
+        </button>
+    </div>
+
+    <!-- Pantalla 3: Recetas -->
+    <div id="recipes-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('dashboard-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Recetas Saludables</h2>
+            <div onclick="showScreen('recipe-filter-screen')" style="cursor: pointer;">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-image"></div>
+            <div class="recipe-info">
+                <div class="recipe-title">Ensalada de Quinua</div>
+                <div class="recipe-meta">
+                    <span><i class="far fa-clock"></i> 25 min</span>
+                    <span><i class="fas fa-dollar-sign"></i> 8.000</span>
+                    <span><i class="fas fa-star"></i> 4.5</span>
+                </div>
+                <button class="btn btn-outline" onclick="showRecipeDetail({
+                    title: 'Ensalada de Quinua',
+                    time: '25',
+                    price: '8.000',
+                    rating: '4.5',
+                    type: 'vegetariana',
+                    difficulty: 'Fácil',
+                    calories: '350',
+                    ingredients: [
+                        'Quinua - 1 taza',
+                        'Tomate cherry - 200g',
+                        'Pepino - 1 unidad',
+                        'Aguacate - 1 unidad',
+                        'Limón - 2 unidades',
+                        'Aceite de oliva - 3 cucharadas'
+                    ],
+                    steps: [
+                        'Cocinar la quinua según las instrucciones del paquete y dejar enfriar',
+                        'Cortar el tomate cherry por la mitad y el pepino en cubos pequeños',
+                        'Pelar y cortar el aguacate en cubos',
+                        'Mezclar todos los ingredientes en un bowl grande',
+                        'Preparar el aderezo con jugo de limón, aceite de oliva y sal',
+                        'Incorporar el aderezo a la ensalada y servir fresco'
+                    ]
+                })" style="padding: 8px 12px; font-size: 0.9rem;">
+                    Ver Receta
+                </button>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+            <div class="recipe-info">
+                <div class="recipe-title">Pollo al Curry</div>
+                <div class="recipe-meta">
+                    <span><i class="far fa-clock"></i> 35 min</span>
+                    <span><i class="fas fa-dollar-sign"></i> 12.000</span>
+                    <span><i class="fas fa-star"></i> 4.8</span>
+                </div>
+                <button class="btn btn-outline" onclick="showRecipeDetail({
+                    title: 'Pollo al Curry',
+                    time: '35',
+                    price: '12.000',
+                    rating: '4.8',
+                    type: 'proteína',
+                    difficulty: 'Media',
+                    calories: '420',
+                    ingredients: [
+                        'Pechuga de pollo - 500g',
+                        'Cebolla - 1 unidad',
+                        'Ajo - 2 dientes',
+                        'Curry en polvo - 2 cucharadas',
+                        'Leche de coco - 200ml',
+                        'Aceite vegetal - 2 cucharadas',
+                        'Sal y pimienta al gusto'
+                    ],
+                    steps: [
+                        'Cortar el pollo en cubos y sazonar con sal y pimienta',
+                        'Picar la cebolla y el ajo finamente',
+                        'En una sartén, dorar el pollo con aceite vegetal',
+                        'Agregar la cebolla y ajo, sofreír por 2 minutos',
+                        'Incorporar el curry en polvo y mezclar bien',
+                        'Añadir la leche de coco y cocinar a fuego bajo por 15 minutos'
+                    ]
+                })" style="padding: 8px 12px; font-size: 0.9rem;">
+                    Ver Receta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 4: Lista de Compras -->
+    <div id="shopping-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('dashboard-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Lista de Compras</h2>
+            <div></div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" class="input-field" placeholder="🔍 Buscar precios...">
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">Supermercados Cercanos</h3>
+            <div style="display: grid; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(76, 175, 80, 0.1); border-radius: 8px;">
+                    <span style="font-weight: 600;">Éxito</span>
+                    <span style="color: var(--primary); font-weight: 700;">$45.000</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 12px;">
+                    <span style="font-weight: 600;">Jumbo</span>
+                    <span>$48.500</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 12px;">
+                    <span style="font-weight: 600;">Tienda Barrio</span>
+                    <span>$42.000</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">Mi Lista</h3>
+            <div class="shopping-item">
+                <div class="item-checkbox checked">✓</div>
+                <div class="item-details">
+                    <div class="item-name">Pollo</div>
+                    <div class="item-quantity">500g</div>
+                </div>
+            </div>
+            <div class="shopping-item">
+                <div class="item-checkbox"></div>
+                <div class="item-details">
+                    <div class="item-name">Arroz integral</div>
+                    <div class="item-quantity">1kg</div>
+                </div>
+            </div>
+            <div class="shopping-item">
+                <div class="item-checkbox"></div>
+                <div class="item-details">
+                    <div class="item-name">Verduras mixtas</div>
+                    <div class="item-quantity">1lb</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 5: Progreso -->
+    <div id="progress-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('dashboard-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Mi Progreso</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">Objetivo: Perder 5kg</h3>
+            
+            <div class="input-group">
+                <label class="input-label">Peso actual (kg)</label>
+                <input type="number" class="input-field" placeholder="Ej: 68.5">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Circunferencia cintura (cm)</label>
+                <input type="number" class="input-field" placeholder="Ej: 85">
+            </div>
+
+            <button class="btn" style="margin-top: 8px;">
+                <i class="fas fa-save"></i> Guardar Registro
+            </button>
+        </div>
+
+        <button class="btn btn-secondary" onclick="showScreen('community-screen')">
+            <i class="fas fa-users"></i> Comunidad
+        </button>
+    </div>
+
+    <!-- Pantalla 6: Perfil -->
+    <div id="profile-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('dashboard-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Mi Perfil</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <div class="input-group">
+                <label class="input-label">Nombre completo</label>
+                <input type="text" class="input-field" value="Usuario Ejemplo">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Correo electrónico</label>
+                <input type="email" class="input-field" value="usuario@ejemplo.com">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Edad</label>
+                <input type="number" class="input-field" value="28">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Peso objetivo (kg)</label>
+                <input type="number" class="input-field" value="65">
+            </div>
+
+            <button class="btn" style="margin-top: 16px;">
+                <i class="fas fa-save"></i> Guardar Cambios
+            </button>
+        </div>
+
+        <div class="card" onclick="showScreen('notifications-screen')" style="cursor: pointer;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-weight: 600;">Notificaciones</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Gestiona tus recordatorios</div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <button class="btn btn-outline" style="margin-top: 20px;">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+    </div>
+     <!-- Pantalla 7: Generar Nuevo Plan -->
+    <div id="generate-plan-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('plan-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Generar Nuevo Plan</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">🎯 Personaliza tu Plan</h3>
+            
+            <div class="input-group">
+                <label class="input-label">📅 Duración del Plan</label>
+                <div style="display: flex; gap: 10px; margin-top: 8px;">
+                    <div class="duration-option" data-days="7" onclick="selectDuration(7)">
+                        7 días
+                    </div>
+                    <div class="duration-option" data-days="15" onclick="selectDuration(15)">
+                        15 días
+                    </div>
+                    <div class="duration-option active" data-days="30" onclick="selectDuration(30)">
+                        30 días
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">💰 Presupuesto Semanal</label>
+                <div style="display: flex; gap: 10px; margin-top: 8px;">
+                    <div class="budget-option" data-budget="economico" onclick="selectBudget('economico')">
+                        Económico
+                    </div>
+                    <div class="budget-option active" data-budget="moderado" onclick="selectBudget('moderado')">
+                        Moderado
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">⏱️ Tiempo de Cocina</label>
+                <div style="display: flex; gap: 10px; margin-top: 8px;">
+                    <div class="time-option active" data-time="30" onclick="selectTime(30)">
+                        < 30 min
+                    </div>
+                    <div class="time-option" data-time="60" onclick="selectTime(60)">
+                        30-60 min
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">🎯 Objetivo Principal</label>
+                <select class="input-field" id="goal-select">
+                    <option value="weight-loss">Bajar de peso</option>
+                    <option value="maintain">Mantener peso</option>
+                    <option value="muscle-gain">Ganar masa muscular</option>
+                    <option value="energy">Más energía</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">🚫 Restricciones Alimentarias</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                    <div class="restriction-option" data-restriction="vegetariano" onclick="toggleRestriction('vegetariano')">
+                        Vegetariano
+                    </div>
+                    <div class="restriction-option" data-restriction="sin-gluten" onclick="toggleRestriction('sin-gluten')">
+                        Sin gluten
+                    </div>
+                    <div class="restriction-option" data-restriction="sin-lactosa" onclick="toggleRestriction('sin-lactosa')">
+                        Sin lactosa
+                    </div>
+                    <div class="restriction-option" data-restriction="bajo-carbohidratos" onclick="toggleRestriction('bajo-carbohidratos')">
+                        Bajo carbohidratos
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">🏪 Lugares de Compra Preferidos</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                    <div class="store-option active" data-store="tienda-barrio" onclick="toggleStore('tienda-barrio')">
+                        Tienda barrio
+                    </div>
+                    <div class="store-option" data-store="exito" onclick="toggleStore('exito')">
+                        Éxito
+                    </div>
+                    <div class="store-option" data-store="jumbo" onclick="toggleStore('jumbo')">
+                        Jumbo
+                    </div>
+                    <div class="store-option" data-store="mercado-campesino" onclick="toggleStore('mercado-campesino')">
+                        Mercado campesino
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen del Plan -->
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">📋 Resumen de tu Plan</h3>
+            <div id="plan-summary" style="color: var(--text-light); line-height: 1.6;">
+                Plan de <strong>30 días</strong> con presupuesto <strong>moderado</strong><br>
+                Recetas de <strong>menos de 30 minutos</strong><br>
+                Objetivo: <strong>Bajar de peso</strong><br>
+                Compra en: <strong>Tienda barrio</strong>
+            </div>
+        </div>
+
+        <button class="btn" onclick="generatePlan()" style="margin-top: 10px;">
+            <i class="fas fa-magic"></i> Generar Mi Plan Personalizado
+        </button>
+
+        <div style="text-align: center; margin-top: 15px; color: var(--text-light); font-size: 0.9rem;">
+            <i class="fas fa-sync-alt"></i> Puedes regenerar tu plan cuando quieras
+        </div>
+    </div>
+
+        <!-- Pantalla 7: Detalle de Receta -->
+    <div id="recipe-detail-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('recipes-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>Detalle de Receta</h2>
+            <div onclick="toggleFavorite()" style="cursor: pointer;">
+                <i class="far fa-heart" id="favorite-icon"></i>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; margin-bottom: 15px;"></div>
+                <h1 id="recipe-title" style="color: var(--text); margin-bottom: 8px;">Ensalada de Quinua</h1>
+                <div style="display: flex; justify-content: center; gap: 20px; color: var(--text-light);">
+                    <span><i class="far fa-clock"></i> <span id="recipe-time">25</span> min</span>
+                    <span><i class="fas fa-dollar-sign"></i> <span id="recipe-price">8.000</span></span>
+                    <span><i class="fas fa-star"></i> <span id="recipe-rating">4.5</span></span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div class="recipe-badge">
+                    <i class="fas fa-leaf"></i> Vegetariana
+                </div>
+                <div class="recipe-badge">
+                    <i class="fas fa-bolt"></i> Fácil
+                </div>
+                <div class="recipe-badge">
+                    <i class="fas fa-fire"></i> 350 cal
+                </div>
+            </div>
+
+            <div class="recipe-section">
+                <h3><i class="fas fa-shopping-basket"></i> Ingredientes</h3>
+                <div id="ingredients-list" style="margin-top: 10px;">
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Quinua - 1 taza</span>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Tomate cherry - 200g</span>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Pepino - 1 unidad</span>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Aguacate - 1 unidad</span>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Limón - 2 unidades</span>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>Aceite de oliva - 3 cucharadas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recipe-section">
+                <h3><i class="fas fa-list-ol"></i> Preparación</h3>
+                <div id="preparation-steps" style="margin-top: 10px;">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Cocinar la quinua según las instrucciones del paquete y dejar enfriar</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Cortar el tomate cherry por la mitad y el pepino en cubos pequeños</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Pelar y cortar el aguacate en cubos</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Mezclar todos los ingredientes en un bowl grande</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-text">Preparar el aderezo con jugo de limón, aceite de oliva y sal</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">6</div>
+                        <div class="step-text">Incorporar el aderezo a la ensalada y servir fresco</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recipe-section">
+                <h3><i class="fas fa-utensils"></i> Información Nutricional</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">350</div>
+                        <div class="nutrition-label">Calorías</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">45g</div>
+                        <div class="nutrition-label">Carbohidratos</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">12g</div>
+                        <div class="nutrition-label">Proteínas</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">15g</div>
+                        <div class="nutrition-label">Grasas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn" onclick="addToShoppingList()" style="flex: 2;">
+                <i class="fas fa-cart-plus"></i> Agregar a Lista
+            </button>
+            <button class="btn btn-secondary" onclick="showTutorial()" style="flex: 1;">
+                <i class="fas fa-play"></i> Video
+            </button>
+        </div>
+    </div>
+
+        <!-- Pantalla 8: Notificaciones -->
+    <div id="notifications-screen" class="screen">
+        <div class="header">
+            <div onclick="showScreen('profile-screen')" style="cursor: pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h2>🔔 Notificaciones</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">Configura tus Recordatorios</h3>
+            
+            <!-- Switch principal -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding: 15px; background: rgba(76, 175, 80, 0.05); border-radius: 12px;">
+                <div>
+                    <div style="font-weight: 600;">Notificaciones Activadas</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Activa/desactiva todas las notificaciones</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="global-notifications" checked onchange="toggleAllNotifications()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Recordatorios de comidas -->
+            <div class="notification-section">
+                <h4><i class="fas fa-bell"></i> Recordatorios de Comidas</h4>
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Recordatorio de desayuno</div>
+                        <div class="notification-desc">Te recordamos preparar tu desayuno</div>
+                    </div>
+                    <div class="notification-time">
+                        <select class="time-select" id="breakfast-time">
+                            <option value="off">Desactivado</option>
+                            <option value="06:00">6:00 AM</option>
+                            <option value="07:00" selected>7:00 AM</option>
+                            <option value="08:00">8:00 AM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Recordatorio de almuerzo</div>
+                        <div class="notification-desc">Hora de preparar el almuerzo</div>
+                    </div>
+                    <div class="notification-time">
+                        <select class="time-select" id="lunch-time">
+                            <option value="off">Desactivado</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00" selected>1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Recordatorio de cena</div>
+                        <div class="notification-desc">No olvides tu cena saludable</div>
+                    </div>
+                    <div class="notification-time">
+                        <select class="time-select" id="dinner-time">
+                            <option value="off">Desactivado</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00" selected>7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recordatorios de compras -->
+            <div class="notification-section">
+                <h4><i class="fas fa-shopping-cart"></i> Recordatorios de Compras</h4>
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Lista de compras semanal</div>
+                        <div class="notification-desc">Recordatorio para hacer las compras</div>
+                    </div>
+                    <div class="notification-time">
+                        <select class="time-select" id="shopping-reminder">
+                            <option value="off">Desactivado</option>
+                            <option value="saturday">Sábados</option>
+                            <option value="sunday" selected>Domingos</option>
+                            <option value="monday">Lunes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recordatorios de progreso -->
+            <div class="notification-section">
+                <h4><i class="fas fa-chart-line"></i> Seguimiento y Progreso</h4>
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Recordatorio de pesaje</div>
+                        <div class="notification-desc">Registra tu progreso semanal</div>
+                    </div>
+                    <div class="notification-time">
+                        <select class="time-select" id="weight-reminder">
+                            <option value="off">Desactivado</option>
+                            <option value="monday">Cada lunes</option>
+                            <option value="sunday" selected>Cada domingo</option>
+                            <option value="monthly">Una vez al mes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Motivación diaria</div>
+                        <div class="notification-desc">Mensajes positivos y tips</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="motivation-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Preferencias de notificación -->
+            <div class="notification-section">
+                <h4><i class="fas fa-cog"></i> Preferencias</h4>
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Sonido de notificaciones</div>
+                        <div class="notification-desc">Reproducir sonido al recibir notificación</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sound-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Vibración</div>
+                        <div class="notification-desc">Vibrar al recibir notificación</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="vibration-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <div class="notification-title">Notificaciones push</div>
+                        <div class="notification-desc">Recibir notificaciones incluso cuando la app está cerrada</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="push-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn" onclick="saveNotificationSettings()">
+                <i class="fas fa-save"></i> Guardar Configuración
+            </button>
+            <button class="btn btn-outline" onclick="testNotifications()">
+                <i class="fas fa-bell"></i> Probar
+            </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px; color: var(--text-light); font-size: 0.9rem;">
+            <i class="fas fa-info-circle"></i> Las notificaciones te ayudarán a mantener tu rutina saludable
+        </div>
+    </div>
+
+    <!-- Navegación Inferior -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('dashboard-screen')">
+            <i class="fas fa-home"></i>
+            <span class="nav-label">Inicio</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('plan-screen')">
+            <i class="fas fa-calendar-alt"></i>
+            <span class="nav-label">Plan</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('recipes-screen')">
+            <i class="fas fa-utensils"></i>
+            <span class="nav-label">Recetas</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('shopping-screen')">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="nav-label">Compras</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('profile-screen')">
+            <i class="fas fa-user"></i>
+            <span class="nav-label">Perfil</span>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Ocultar todas las pantallas
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Actualizar navegación
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Mostrar la pantalla solicitada
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Toggle para checkboxes de lista de compras
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('item-checkbox')) {
+                e.target.classList.toggle('checked');
+                e.target.innerHTML = e.target.classList.contains('checked') ? '✓' : '';
+            }
+        });
+
+        // Inicializar con dashboard
+        showScreen('dashboard-screen');
+
+        // Variables para almacenar selecciones
+        let selectedDuration = 30;
+        let selectedBudget = 'moderado';
+        let selectedTime = 30;
+        let selectedGoal = 'weight-loss';
+        let selectedRestrictions = [];
+        let selectedStores = ['tienda-barrio'];
+
+        // Funciones para manejar selecciones
+        function selectDuration(days) {
+            selectedDuration = days;
+            document.querySelectorAll('.duration-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.duration-option[data-days="${days}"]`).classList.add('active');
+            updatePlanSummary();
+        }
+
+        function selectBudget(budget) {
+            selectedBudget = budget;
+            document.querySelectorAll('.budget-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.budget-option[data-budget="${budget}"]`).classList.add('active');
+            updatePlanSummary();
+        }
+
+        function selectTime(minutes) {
+            selectedTime = minutes;
+            document.querySelectorAll('.time-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.time-option[data-time="${minutes}"]`).classList.add('active');
+            updatePlanSummary();
+        }
+
+        function toggleRestriction(restriction) {
+            const element = document.querySelector(`.restriction-option[data-restriction="${restriction}"]`);
+            element.classList.toggle('active');
+            
+            if (selectedRestrictions.includes(restriction)) {
+                selectedRestrictions = selectedRestrictions.filter(r => r !== restriction);
+            } else {
+                selectedRestrictions.push(restriction);
+            }
+            updatePlanSummary();
+        }
+
+        function toggleStore(store) {
+            const element = document.querySelector(`.store-option[data-store="${store}"]`);
+            element.classList.toggle('active');
+            
+            if (selectedStores.includes(store)) {
+                selectedStores = selectedStores.filter(s => s !== store);
+            } else {
+                selectedStores.push(store);
+            }
+            updatePlanSummary();
+        }
+
+        function updatePlanSummary() {
+            const goalText = document.getElementById('goal-select').options[document.getElementById('goal-select').selectedIndex].text;
+            const storesText = selectedStores.map(store => {
+                const names = {
+                    'tienda-barrio': 'Tienda barrio',
+                    'exito': 'Éxito',
+                    'jumbo': 'Jumbo',
+                    'mercado-campesino': 'Mercado campesino'
+                };
+                return names[store];
+            }).join(', ');
+            
+            const summary = `
+                Plan de <strong>${selectedDuration} días</strong> con presupuesto <strong>${selectedBudget}</strong><br>
+                Recetas de <strong>${selectedTime === 30 ? 'menos de 30 minutos' : '30-60 minutos'}</strong><br>
+                Objetivo: <strong>${goalText}</strong><br>
+                ${selectedRestrictions.length > 0 ? `Restricciones: <strong>${selectedRestrictions.join(', ')}</strong><br>` : ''}
+                Compra en: <strong>${storesText}</strong>
+            `;
+            
+            document.getElementById('plan-summary').innerHTML = summary;
+        }
+
+        function generatePlan() {
+            // Simular generación de plan
+            const loadingText = "<div style='text-align: center; color: var(--primary);'><i class='fas fa-spinner fa-spin'></i> Generando tu plan personalizado...</div>";
+            document.getElementById('plan-summary').innerHTML = loadingText;
+            
+            setTimeout(() => {
+                alert('¡Plan generado exitosamente! Tu nuevo plan de alimentación está listo.');
+                showScreen('plan-screen');
+            }, 2000);
+        }
+
+        // Inicializar eventos
+        document.getElementById('goal-select').addEventListener('change', updatePlanSummary);
+                // Función para mostrar el detalle de receta
+        function showRecipeDetail(recipeData) {
+            // Si se pasa data de receta, actualizar la pantalla
+            // Actualizar todos los elementos con los datos de la receta
+            document.getElementById('recipe-title').textContent = recipeData.title;
+            document.getElementById('recipe-time').textContent = recipeData.time;
+            document.getElementById('recipe-price').textContent = recipeData.price;
+            document.getElementById('recipe-rating').textContent = recipeData.rating;
+            // Actualizar badges
+            const badgesContainer = document.querySelector('.card').querySelector('div:nth-child(3)');
+            badgesContainer.innerHTML = `
+                <div class="recipe-badge">
+                    <i class="fas fa-leaf"></i> ${recipeData.type}
+                </div>
+                <div class="recipe-badge">
+                    <i class="fas fa-bolt"></i> ${recipeData.difficulty}
+                </div>
+                <div class="recipe-badge">
+                    <i class="fas fa-fire"></i> ${recipeData.calories} cal
+                </div>
+            `;
+            // Actualizar ingredientes
+            const ingredientsList = document.getElementById('ingredients-list');
+            ingredientsList.innerHTML = recipeData.ingredients.map(ingredient => `
+                <div class="ingredient-item">
+                    <input type="checkbox" class="ingredient-checkbox">
+                    <span>${ingredient}</span>
+                </div>
+            `).join('');
+
+            // Actualizar pasos de preparación
+            const preparationSteps = document.getElementById('preparation-steps');
+            preparationSteps.innerHTML = recipeData.steps.map((step, index) => `
+                <div class="step-item">
+                    <div class="step-number">${index + 1}</div>
+                    <div class="step-text">${step}</div>
+                </div>
+            `).join('');
+
+            // Actualizar imagen (podrías cambiar el gradiente según la receta)
+            const recipeImage = document.querySelector('.card').querySelector('div:nth-child(2) div');
+            if (recipeData.title.includes('Pollo')) {
+                recipeImage.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+            } else {
+                recipeImage.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            }
+            // Mostrar la pantalla
+            showScreen('recipe-detail-screen');
+            
+            // Guardar la receta actual para usar en otras funciones
+            currentRecipe = recipeData;
+        }
+        // Variable global para almacenar la receta actual
+        let currentRecipe = null;
+        
+
+        // Función para toggle favorito
+        function toggleFavorite() {
+            const icon = document.getElementById('favorite-icon');
+            icon.classList.toggle('far');
+            icon.classList.toggle('fas');
+            icon.classList.toggle('favorited');
+            
+            if (icon.classList.contains('favorited')) {
+                showToast('Receta agregada a favoritos');
+            } else {
+                showToast('Receta removida de favoritos');
+            }
+        }
+
+        // Función para agregar a lista de compras
+        // Actualizar la función addToShoppingList para usar la receta actual
+        function addToShoppingList() {
+            if (currentRecipe) {
+                const ingredients = currentRecipe.ingredients;
+                // Aquí puedes guardar en localStorage o manejar la lista de compras
+                showToast(`Ingredientes de "${currentRecipe.title}" agregados a la lista de compras`);
+                
+                // Marcar todos los checkboxes como checked
+                document.querySelectorAll('.ingredient-checkbox').forEach(checkbox => {
+                    checkbox.checked = true;
+                });
+            }
+        }
+
+        // Función para mostrar tutorial (placeholder)
+        function showTutorial() {
+            alert('🎥 Aquí se mostraría el video tutorial de la receta');
+        }
+
+        // Función para mostrar notificaciones
+        function showToast(message) {
+            // Crear elemento toast
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                animation: slideDown 0.3s ease;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Actualizar los botones "Ver Receta" en la pantalla de recetas
+        function setupRecipeButtons() {
+            document.querySelectorAll('.btn-outline').forEach(btn => {
+                if (btn.textContent.includes('Ver Receta')) {
+                    btn.onclick = function() {
+                        const recipeCard = this.closest('.recipe-card');
+                        const title = recipeCard.querySelector('.recipe-title').textContent;
+                        const meta = recipeCard.querySelector('.recipe-meta').textContent;
+                        
+                        // Extraer datos de la receta
+                        const recipeData = {
+                            title: title,
+                            time: meta.match(/\d+/)[0], // Extraer número de tiempo
+                            price: '8.000', // Esto debería venir de los datos
+                            rating: '4.5'   // Esto debería venir de los datos
+                        };
+                        
+                        showRecipeDetail(recipeData);
+                    };
+                }
+            });
+        }
+        // Función para mostrar pantalla de notificaciones
+        function showNotificationsScreen() {
+            loadNotificationSettings();
+            showScreen('notifications-screen');
+        }
+
+        // Función para toggle todas las notificaciones
+        function toggleAllNotifications() {
+            const globalToggle = document.getElementById('global-notifications');
+            const isEnabled = globalToggle.checked;
+            
+            // Habilitar/deshabilitar todos los controles
+            const controls = document.querySelectorAll('.time-select, .switch input');
+            controls.forEach(control => {
+                if (control.id !== 'global-notifications') {
+                    control.disabled = !isEnabled;
+                }
+            });
+
+        // Aplicar estilo visual cuando está deshabilitado
+        const notificationItems = document.querySelectorAll('.notification-item');
+        notificationItems.forEach(item => {
+            if (!isEnabled) {
+                item.classList.add('notification-disabled');
+            } else {
+                item.classList.remove('notification-disabled');
+            }
+        });   
+        showToast(isEnabled ? 'Notificaciones activadas' : 'Notificaciones desactivadas');
+        }
+
+        // Función para guardar configuración
+        function saveNotificationSettings() {
+            const settings = {
+                globalEnabled: document.getElementById('global-notifications').checked,
+                breakfastTime: document.getElementById('breakfast-time').value,
+                lunchTime: document.getElementById('lunch-time').value,
+                dinnerTime: document.getElementById('dinner-time').value,
+                shoppingDay: document.getElementById('shopping-reminder').value,
+                weightReminder: document.getElementById('weight-reminder').value,
+                motivationEnabled: document.getElementById('motivation-notifications').checked,
+                soundEnabled: document.getElementById('sound-notifications').checked,
+                vibrationEnabled: document.getElementById('vibration-notifications').checked,
+                pushEnabled: document.getElementById('push-notifications').checked
+            };
+            
+            // Guardar en localStorage (simulado)
+            localStorage.setItem('notificationSettings', JSON.stringify(settings));
+            
+            showToast('✅ Configuración guardada exitosamente');
+            
+            // Regresar al perfil después de guardar
+            setTimeout(() => {
+                showScreen('profile-screen');
+            }, 1500);
+        }
+
+        // Función para cargar configuración guardada
+        function loadNotificationSettings() {
+            const savedSettings = localStorage.getItem('notificationSettings');
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                
+                document.getElementById('global-notifications').checked = settings.globalEnabled;
+                document.getElementById('breakfast-time').value = settings.breakfastTime;
+                document.getElementById('lunch-time').value = settings.lunchTime;
+                document.getElementById('dinner-time').value = settings.dinnerTime;
+                document.getElementById('shopping-reminder').value = settings.shoppingDay;
+                document.getElementById('weight-reminder').value = settings.weightReminder;
+                document.getElementById('motivation-notifications').checked = settings.motivationEnabled;
+                document.getElementById('sound-notifications').checked = settings.soundEnabled;
+                document.getElementById('vibration-notifications').checked = settings.vibrationEnabled;
+                document.getElementById('push-notifications').checked = settings.pushEnabled;
+                
+                // Aplicar estado global
+                toggleAllNotifications();
+            }
+        }
+
+        // Función para probar notificaciones
+        function testNotifications() {
+            if (!document.getElementById('global-notifications').checked) {
+                showToast('⚠️ Activa las notificaciones primero');
+                return;
+            }
+            
+            showToast('🔔 Esta es una notificación de prueba');
+            
+            // Simular diferentes tipos de notificaciones
+            setTimeout(() => {
+                showToast('🍎 ¡Hora del desayuno!');
+            }, 1000);
+            
+            setTimeout(() => {
+                showToast('📊 ¡No olvides registrar tu progreso!');
+            }, 2000);
+            
+            setTimeout(() => {
+                showToast('💪 ¡Vas muy bien, sigue así!');
+            }, 3000);
+        }
+
+        // Actualizar el enlace de notificaciones en el perfil
+        function updateProfileNotificationsLink() {
+            const notificationsCard = document.querySelector('.card[onclick*="notifications-screen"]');
+            if (notificationsCard) {
+                notificationsCard.setAttribute('onclick', 'showNotificationsScreen()');
+            }
+        }
+    </script>
+</body>
+</html>
